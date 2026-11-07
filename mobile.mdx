@@ -36,14 +36,16 @@ The app has four tabs: **Hosts**, **Snippets**, **Keys**, and **Settings**.
 - Create, edit, and run snippets, and browse the snippet **Marketplace**.
 - Generate a new SSH key (Ed25519, ECDSA, or RSA) or import an existing one (OpenSSH, PKCS#1 RSA, or EC).
 
-### AI assistant
+### Approvals
 
-Open **AI assistant** from a host's page or from a terminal session. The assistant proposes commands and asks **Run this command?** before each one. It uses the hosted provider and shares the daily prompt limit with the desktop. See [AI assistant](/ai-assistant).
+[Agents](/agents) run on the desktop. The phone approves what they ask, and what people you share a host with ask to run or change in **Files**.
 
-In **Settings** > **AI assistant**:
+- Turn on **Ask on my phone too** in the desktop's **Settings** > **Agents**. A new request pops up when it arrives, and the **Hosts** tab shows how many are waiting.
+- Each card shows the whole command with hidden characters revealed. An edited file shows its difference.
+- Approving needs a screen lock on the phone. Termique's own sheet opens first, then Face ID or Touch ID.
+- When you approve someone, you can trust them for this once, `30` minutes, `45` minutes, an hour, or until their session ends. End a trust early from **Approvals**.
 
-- **Auto-run safe commands**: read-only, low-risk commands run without asking. Others still ask. Off by default, and set per device.
-- **Memory**: see, add, and delete what the assistant remembers. Requires Pro.
+**Settings** > **Agents** has **Approvals**, **Reports** from termique AI, the audit log, and the group rules your hosts follow.
 
 ### Monitoring and alerts
 
@@ -55,11 +57,10 @@ You install the monitoring agent from the desktop app. On mobile you can:
 
 See [Monitoring](/monitoring).
 
-### Activity and investigations
+### Activity
 
 - **Command logs**: a host's logged sessions, from its page. Requires Pro.
 - **Settings** > **Activity** > **Command logs**: sessions across all your hosts, filtered by **All**, **Mine**, **Teammates**, or **Sudo**. Requires Pro. See [Command logs](/command-logs).
-- **Settings** > **Activity** > **Investigations**: reports from [incident investigations](/incident-investigation) you ran on the desktop. You can read them on mobile but not start one.
 
 ### Sharing
 
@@ -89,8 +90,8 @@ Notifications need to be allowed for Termique in your phone's system settings.
 
 ## Sync
 
-Mobile uses the same API backend as the desktop. Changes to hosts, groups, snippets, and SSH keys on one device appear on the other. Settings on the phone, such as **Auto-lock**, **Auto-run safe commands**, and startup snippets, apply only to that phone.
+Mobile uses the same API backend as the desktop. Changes to hosts, groups, snippets, and SSH keys on one device appear on the other. Settings on the phone, such as **Auto-lock** and startup snippets, apply only to that phone.
 
 <Note>
-  An **Agents** tab for following coding agent sessions from your phone is in beta and not released yet. See [Agents](/agents).
+  Following coding agent sessions from your phone is part of the coding agents private beta and is not released yet. See [Agents](/agents#coding-agents).
 </Note>

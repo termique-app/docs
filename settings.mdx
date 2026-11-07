@@ -5,7 +5,7 @@ description: "Manage your account, security, AI provider, appearance, shortcuts,
 
 To open Settings, click your avatar in the top right and choose **Settings**.
 
-Settings has these sections: **Account**, **Security**, **AI assistant**, **Appearance**, **Shortcuts**, **Subscription**, **Updates**, and **About**.
+Settings has these sections: **Account**, **Security**, **Agents**, **Appearance**, **Shortcuts**, **Subscription**, **Updates**, and **About**.
 
 <Frame>
   <img src="/images/settings.png" alt="Settings with the section list on the left and the Account section open" />
@@ -37,14 +37,13 @@ To change your master password, fill in **Current password**, **New password**, 
 
 See [Security and encryption](/security) for how the master password protects your credentials.
 
-## AI assistant
+## Agents
 
-Choose the provider for the AI assistant:
+- **Who does the work**: the engine new agent conversations start with: termique AI, Claude Code, Codex or OpenCode. An engine that is not installed on this computer cannot be picked.
+- **Ask on my phone too**: when an agent waits for your OK, the mobile app asks as well. Whichever answers first decides.
+- **Use termique from your own tools**: add Termique to Claude Code or Codex as a tool, so they can work on your hosts from your own terminal under the same rules and approvals, while Termique is open.
 
-- **Hosted**: runs on the Termique API. `15` prompts a day on Free, `100` on Pro.
-- **Custom endpoint**: any OpenAI-compatible API. Enter the **API base URL**, **Model**, and **API key**. The key is encrypted with your vault key and stored on this device. Turn on **Send terminal output to this endpoint** to allow terminal output you attach to a message to be sent there.
-
-Click **Save** to apply. See [AI assistant](/ai-assistant).
+See [Agents](/agents).
 
 ## Appearance
 

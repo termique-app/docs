@@ -31,12 +31,11 @@
         "group": "Terminal",
         "pages": [
           "terminal",
-          "snippets",
-          "ai-assistant"
+          "snippets"
         ]
       },
       {
-        "group": "Agents (beta)",
+        "group": "Agents",
         "pages": [
           "agents"
         ]
@@ -51,8 +50,7 @@
       {
         "group": "Monitoring",
         "pages": [
-          "monitoring",
-          "incident-investigation"
+          "monitoring"
         ]
       },
       {
@@ -110,8 +108,12 @@
   },
   "redirects": [
     {
-      "source": "/dashboard",
-      "destination": "/layout"
+      "source": "/ai-assistant",
+      "destination": "/agents"
+    },
+    {
+      "source": "/incident-investigation",
+      "destination": "/agents#tasks-and-reports"
     }
   ]
 }

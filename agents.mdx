@@ -1,104 +1,93 @@
 ---
-title: "Agents (beta)"
-description: "Run coding agent CLIs like Claude Code and Codex from Termique, on your computer or on a host, and approve each step from your phone."
+title: "Agents"
+description: "An agent works on your hosts over SSH. It reads logs, metrics and files on its own and asks before it changes anything."
 ---
 
-<Warning>
-  **Agents is not released yet.** It is in private beta and is not in any public version of the desktop app (the latest is `0.8.2`). It ships in a future release. Until then, this page describes how it works in the beta, and screens and options may still change. [Join the waitlist](https://termique.app/agents/) to hear when it is available.
-</Warning>
+An agent works on a host for you. Ask about the host, and the agent reads its logs, metrics and files on its own. Anything that changes the host waits for your OK, unless the host's [group rules](#group-rules) allow it.
 
-Agents runs the coding agent CLIs you already use inside Termique. You chat with the agent, approve its edits and commands, and review its changes in one place. A session can run in a folder on this computer or in a folder on a host over SSH. Termique does not bring its own AI model: each agent uses your own account and limits.
+Agents replaced the AI assistant in Termique `0.9.0`. They are on every plan.
 
-## Supported agents
+## Who does the work
 
-| Agent | Chat in Termique | Its own terminal UI | Images in chat |
-|---|---|---|---|
-| Claude Code | Yes | Yes | Yes |
-| Codex | Yes | Yes | Yes |
-| Grok | Yes | No | Yes |
-| Gemini CLI | Yes | Yes | Yes |
-| OpenCode | Yes | Yes | Yes |
-| Antigravity | No | Yes | No |
-| Claude Code agent teams | No | Yes | No |
-| Kilo Code | No | Yes | No |
-| Hermes | No | Yes | No |
+Pick who does the work for each conversation:
 
-Every agent except Claude Code and Codex is marked **Experimental**: it works, but gets less testing during the beta.
-
-- Antigravity has no supported protocol for chat yet, so it always opens in its own terminal UI.
-- Claude Code agent teams only run in an interactive session, so they open in Claude Code's terminal UI with agent teams turned on.
-- OpenCode allows every edit and command by default. Termique starts it with permissions set to ask, so its requests come to you.
-
-## Requirements
-
-- The agent CLI is installed and signed in, on this computer or on the host. **Settings → Agents → Agent CLIs** shows each CLI, with **Install**, **Sign in** and **Update** when one is missing or out of date.
-- For a session on a host, the host is already added in Termique. `tmux` on the host keeps a session running after you disconnect.
-
-## Start a session
-
-1. Click **Agents** next to **Servers** at the top of the sidebar.
-2. Click **New project**. Pick **This computer** and a folder, or **SSH host**, a host and a folder on it.
-3. Set **Name** and **Default agent**. For a local git repo, turn on **Each session gets its own git worktree**, then click **Add project**.
-4. Open the project, describe the task, pick the agent and the permission mode, and click **Start**.
-
-You can also open the **+** menu and pick an agent under **New chat with**. **In its own terminal** in the same menu opens an agent straight in its terminal UI: Claude Code agent teams, OpenCode, Kilo Code and Hermes.
-
-## Permission modes
-
-New sessions start in **Manual**: every edit and command waits for you.
-
-| Mode | What the agent can do without asking |
-|---|---|
-| Manual | Nothing. Every edit and command asks first. |
-| Plan | Read and propose a plan. Nothing is edited until you approve it. |
-| Auto | Run safe reads and tests. Edits and other commands still ask. |
-| Accept edits | Edit files. Commands still ask. Not available for OpenCode and Grok. |
-
-A request shows as a card in the chat with **Allow once**, **Always allow**, **Deny** or **Tell it what to do instead**. Commands on a host, deletes and pushes always ask, whatever the mode.
-
-## Images
-
-Paste a screenshot with `Cmd+V`, drop images from Finder onto the chat, or attach them with **+**. You can send up to `10` images per message. Before you send, remove one from its thumbnail. After you send, click one to view it.
-
-- Large images are scaled down to `2000` px on the longest side and kept under `3.75 MB`. GIFs are sent as they are.
-- Images reach an agent on a host the same way, without a separate upload, and show again when you reopen the session.
-- The mobile app shows that a message had images, not the images themselves.
-
-## Worktrees, review and merge
-
-With worktrees on, each session works on its own `agent/` branch in its own git worktree, so two sessions never edit the same checkout. When the agent is done, open **Review changes** to read the diff, leave notes on lines and send them back. **Merge** brings the branch into your branch.
-
-## Sessions on a host
-
-A project can be a folder on a host. Termique connects over SSH, starts the agent there and keeps it running inside `tmux`, so a dropped connection or a sleeping laptop does not stop it.
-
-## From your phone
-
-Sign in on the [mobile app](/mobile) to see your sessions, answer questions, approve commands and start new chat sessions.
-
-- A newly signed-in phone can only view until you allow it on your computer.
-- Risky requests (deletes, pushes, anything on a host) ask for Face ID first.
-- Messages between your computer and your phone are end-to-end encrypted. The Termique backend passes them on but cannot read them.
-
-## Experimental features
-
-**Race** (one task sent to several agents, each in its own worktree), the **Supervisor** (steps in when a session loops, stalls or runs out of room) and **Automations** (prompts on a schedule) are off by default during the beta. Turn them on in **Settings → Agents → Experimental features**.
-
-While they are off, the Supervisor does not act and scheduled runs do not start on this computer. An automation already on a host's schedule keeps running there until you remove it.
-
-## Plans
-
-| | Free | Pro |
+| Engine | Runs on | Pays for it |
 |---|---|---|
-| Sessions | 1 at a time, on this computer | Side by side, and on hosts |
-| Race, Supervisor, Automations | No | Yes |
-| Approve from your phone | Yes | Yes |
+| termique AI | Termique's servers | `15` prompts a day on Free, `100` on Pro |
+| Claude Code | This computer | Your Claude plan |
+| Codex | This computer | Your ChatGPT plan |
+| OpenCode | This computer | Your own providers in OpenCode |
 
-See [Plans](/plans) for pricing.
+- Claude Code, Codex and OpenCode must be installed and signed in on this computer. Termique adds no limit of its own to them.
+- Each engine has a model picker and an effort picker. Claude Code offers **Default**, **Opus**, **Sonnet** and **Haiku**. For Codex and OpenCode you can type a model name.
+- Claude Code, Codex and OpenCode run with only Termique's tools, whatever mode they are set to. Termique is their only way to your hosts, so every command they send follows your rules.
+- You can switch engines while nothing is running. The new engine picks up the conversation.
 
-## Limitations
+Set the default in **Settings** > **Agents** > **Who does the work**.
 
-- Only Claude Code can switch model and effort from the session menu.
-- Antigravity, Kilo Code, Hermes and Claude Code agent teams have no chat view.
-- Grok's terminal UI can't continue a conversation started in chat.
-- Windows is not verified yet.
+## Ask an agent
+
+1. Open a host's session and click **Agent** in the session switch, next to **Terminal** and **Files**.
+2. Pick the engine, model and effort under the message field.
+3. Describe what you want to know or do, and send it.
+
+The conversation stays with the host. Click **New chat** to start over, or **Stop** to interrupt the agent, even while it is still connecting.
+
+Read-only steps run on their own and show as **Allowed: read-only**. A step that changes the host shows as a card with the command, **Why**, **Runs on** and the **Rule** that holds it.
+
+- **Approve and run** runs the command once. The next change asks again.
+- **Edit** changes the command before it runs.
+- **Deny** tells the agent no.
+- A high-risk command asks you to click **Confirm** before it runs. A command the rules never allow shows **Skip**: do it yourself in a terminal if you need it.
+
+## Group rules
+
+Group rules decide what agents may do on the hosts in a group. Open a group and click **Edit rules**.
+
+Each kind of action is set to **Runs**, **Asks** or **Never**:
+
+| Action | Examples | Default |
+|---|---|---|
+| Read logs, metrics and files | `cat`, `tail`, `journalctl`, `df` | Runs |
+| Edit files | `sed -i`, writes under `/etc` and `/srv` | Asks |
+| Restart services | `systemctl restart`, `docker compose restart` | Asks |
+| Deploy | `git pull`, `docker compose up` | Asks |
+| sudo, packages and system updates | `sudo`, `apt upgrade`, `pip install` | Asks |
+| Delete data | `rm -rf`, `DROP`, `TRUNCATE`, `docker volume rm` | Never |
+
+- A host in no group is read-only: reads run, every change asks, and deleting data is off.
+- A host in several groups follows the strictest rule for each action.
+- sudo, package installs and system updates always ask. They cannot be set to **Runs**.
+- Add rules of your own for specific commands, one pattern per line, for example `npm run *`. Your rules are checked first, top to bottom. They cannot open sudo, system updates, or an action set to **Never**.
+- **Files** has its own rules for uploading and changing files, and for deleting them. Until you set them, they follow **Edit files** and **Delete data**.
+- Use **Try a command** to see how the rules decide a command, part by part.
+
+Commands are read the way bash and fish read them, so indirect commands, redirects and other spellings of a blocked command are caught.
+
+## Approvals
+
+**Approvals** in the sidebar lists every step waiting for you, across hosts.
+
+To be asked on your phone as well, turn on **Settings** > **Agents** > **Ask on my phone too**. Whichever device answers first decides. See [Mobile](/mobile#approvals).
+
+## Tasks and reports
+
+**Agents** in the sidebar lists every task and what each one is waiting for. Click **New task** to start one on a host.
+
+Click **Write report** under the message field to turn what an agent found into a report: what happened, the cause, and what to do. Reports are listed under **Reports** on the **Agents** page.
+
+## Use Termique from your own tools
+
+In **Settings** > **Agents** > **Use termique from your own tools**, click **Add** next to Claude Code or Codex. They can then work on your hosts when you use them in your own terminal, under the same rules and approvals. This works only while Termique is open.
+
+Other MCP clients can start Termique's server with the command shown under the list.
+
+## Shared hosts
+
+On a host shared with you, the owner's rules apply to you in the terminal and in **Files** as well as with agents. A command that needs the owner's OK waits in a strip along the bottom of the terminal: ask the owner, cancel, or see why it will not run.
+
+Owners approve from Termique or their phone, and can trust someone for `30` minutes, `45` minutes, an hour, or until their session ends. The audit log shows what ran on a host, who approved it, and what was blocked. Sharing requires Pro. See [Sharing](/sharing).
+
+## Coding agents
+
+Coding agents, Claude Code and Codex working in a project on your computer, are in private beta and not in any release yet. [Join the waitlist](https://termique.app/agents/#coding-agents) to hear when they are available.
